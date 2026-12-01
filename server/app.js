@@ -31,7 +31,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // ---------- Error handler ----------
-// eslint-disable-next-line no-unused-vars
+// Express recognises an error handler by its 4 arguments, so `next` must stay
 app.use((err, req, res, next) => {
   // Mongoose validation errors -> 400 with readable messages
   if (err.name === 'ValidationError') {

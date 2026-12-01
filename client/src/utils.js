@@ -19,14 +19,15 @@ export function toEmbedUrl(url = '') {
   }
 }
 
-export const fallbackImage = () => '/images/courses/default.svg';
+// Used when a course has no image or its image fails to load
+export const FALLBACK_IMAGE = '/images/courses/default.svg';
 
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-// Swap a broken image for a placeholder once (guard prevents an error loop)
-export const onImgError = (seed) => (e) => {
+// Swap a broken image for the placeholder once (guard prevents an error loop)
+export const onImgError = (e) => {
   const img = e.currentTarget;
   if (img.dataset.fallback) return;
   img.dataset.fallback = '1';
-  img.src = fallbackImage(seed);
+  img.src = FALLBACK_IMAGE;
 };

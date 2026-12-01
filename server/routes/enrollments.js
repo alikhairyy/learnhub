@@ -1,19 +1,21 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const { protect } = require('../middleware/auth');
 const asyncHandler = require('../utils/asyncHandler');
+const isValidId = require('../utils/isValidId');
 
 const router = express.Router();
-const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
+
+// Completed lessons that still exist in the course (deleted lessons are ignored)
+const completedCountOf = (enrollment, course) => {
+  const lessonIds = new Set(course.lessons.map((l) => String(l._id)));
+  return enrollment.completedLessons.filter((id) => lessonIds.has(String(id))).length;
+};
 
 const progressOf = (enrollment, course) => {
   const total = course.lessons.length;
-  // only count lessons that still exist in the course
-  const lessonIds = new Set(course.lessons.map((l) => String(l._id)));
-  const done = enrollment.completedLessons.filter((id) => lessonIds.has(String(id))).length;
-  return total === 0 ? 0 : Math.round((done / total) * 100);
+  return total === 0 ? 0 : Math.round((completedCountOf(enrollment, course) / total) * 100);
 };
 
 // Every route here requires login (protect is applied per route so
@@ -57,6 +59,7 @@ router.delete(
   '/enroll/:courseId',
   protect,
   asyncHandler(async (req, res) => {
+    if (!isValidId(req.params.courseId)) return res.status(404).json({ message: 'Course not found' });
     await Enrollment.findOneAndDelete({ user: req.user._id, course: req.params.courseId });
     res.json({ message: 'Unenrolled' });
   })
@@ -74,7 +77,7 @@ router.get(
         enrollmentId: e._id,
         enrolledAt: e.createdAt,
         progress: progressOf(e, e.course),
-        completedCount: e.completedLessons.length,
+        completedCount: completedCountOf(e, e.course),
         course: {
           _id: e.course._id,
           title: e.course.title,

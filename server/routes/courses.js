@@ -1,12 +1,11 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const { protect, adminOnly } = require('../middleware/auth');
 const asyncHandler = require('../utils/asyncHandler');
+const isValidId = require('../utils/isValidId');
 
 const router = express.Router();
-const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // GET /api/courses?search=react&category=Web%20Development

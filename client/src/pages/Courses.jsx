@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import api, { errorMessage } from '../api';
 import CourseCard from '../components/CourseCard.jsx';
 import Spinner from '../components/Spinner.jsx';
+import { plural } from '../utils';
 
 export default function Courses() {
   const [params, setParams] = useSearchParams();
@@ -93,9 +94,7 @@ export default function Courses() {
           </div>
         ) : (
           <>
-            <p className="muted results-count">
-              Showing {courses.length} course{courses.length !== 1 && 's'}
-            </p>
+            <p className="muted results-count">Showing {plural(courses.length, 'course')}</p>
             <div className="course-grid">
               {courses.map((c) => (
                 <CourseCard key={c._id} course={c} />

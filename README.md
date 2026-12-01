@@ -40,6 +40,7 @@ learnhub/
 │   ├── server.js              # Entry point: connects to MongoDB, starts the server
 │   ├── app.js                 # Express app: middleware, routes, error handler
 │   ├── seed.js                # Fills the DB with demo users and courses
+│   ├── demo.js                # `npm run demo`: in-memory MongoDB + seed + build + serve
 │   ├── config/db.js           # Mongoose connection
 │   ├── middleware/auth.js     # JWT protect + adminOnly middleware
 │   ├── models/                # Mongoose schemas
@@ -50,11 +51,12 @@ learnhub/
 │   │   ├── auth.js
 │   │   ├── courses.js
 │   │   └── enrollments.js
-│   └── utils/asyncHandler.js
+│   └── utils/                 # asyncHandler.js, isValidId.js
 │
 └── client/                    # React front end (Vite)
     ├── index.html
     ├── vite.config.js         # Proxies /api to the server in development
+    ├── public/                # logo.svg + images/ (course covers and page illustrations)
     └── src/
         ├── main.jsx           # App bootstrap (Router + AuthProvider)
         ├── App.jsx            # Route definitions
@@ -82,7 +84,7 @@ This starts a temporary in-memory MongoDB, seeds the demo data, builds the React
 For a normal setup with a persistent database, follow the steps below.
 
 ### Requirements
-- **Node.js 18+**
+- **Node.js 18+** (the quick demo above needs **Node.js 20.19+**, required by `mongodb-memory-server`)
 - **MongoDB**: either installed locally ([MongoDB Community](https://www.mongodb.com/try/download/community)) or a free **MongoDB Atlas** cluster
 
 ### Step 1: Server
@@ -164,6 +166,8 @@ Base URL: `/api`. 🔒 = needs `Authorization: Bearer <token>`. 👑 = admin onl
 | DELETE | `/enroll/:courseId` 🔒 | Leave a course |
 | GET | `/my-courses` 🔒 | Dashboard: enrolled courses with progress |
 | PUT | `/progress/:courseId` 🔒 | Body `{ lessonId, completed }`, marks a lesson done/undone |
+
+There is also `GET /api/health` → `{ status: "ok", time }`, a simple check that the server is up (useful for Render health checks).
 
 Errors are returned as `{ "message": "..." }` with a suitable status code (400, 401, 403, 404, 409).
 

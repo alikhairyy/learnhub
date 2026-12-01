@@ -13,7 +13,7 @@ async function protect(req, res, next) {
     if (!user) return res.status(401).json({ message: 'User no longer exists' });
     req.user = user;
     next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ message: 'Session expired or invalid, please log in again' });
   }
 }
