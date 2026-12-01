@@ -27,6 +27,7 @@ export default function Admin() {
     api
       .get('/courses')
       .then((res) => setCourses(res.data))
+      .catch((err) => flash('error', errorMessage(err)))
       .finally(() => setLoading(false));
 
   useEffect(() => {
@@ -251,12 +252,12 @@ export default function Admin() {
                       <td>{c.students}</td>
                       <td>
                         <div className="actions">
-                        <button className="btn btn-outline btn-sm" onClick={() => startEdit(c)}>
-                          Edit
-                        </button>
-                        <button className="btn btn-danger btn-sm" onClick={() => onDelete(c)}>
-                          Delete
-                        </button>
+                          <button className="btn btn-outline btn-sm" onClick={() => startEdit(c)}>
+                            Edit
+                          </button>
+                          <button className="btn btn-danger btn-sm" onClick={() => onDelete(c)}>
+                            Delete
+                          </button>
                         </div>
                       </td>
                     </tr>

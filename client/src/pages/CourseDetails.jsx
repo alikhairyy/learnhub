@@ -4,7 +4,7 @@ import api, { errorMessage } from '../api';
 import { useAuth } from '../context/AuthContext.jsx';
 import Spinner from '../components/Spinner.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
-import { fallbackImage, plural, onImgError } from '../utils';
+import { FALLBACK_IMAGE, plural, onImgError } from '../utils';
 
 export default function CourseDetails() {
   const { id } = useParams();
@@ -54,6 +54,8 @@ export default function CourseDetails() {
       await api.delete(`/enroll/${id}`);
       setStatus({ enrolled: false, completedLessons: [] });
       setCourse((c) => ({ ...c, students: Math.max(0, (c.students || 1) - 1) }));
+    } catch (err) {
+      setError(errorMessage(err));
     } finally {
       setBusy(false);
     }
@@ -132,11 +134,7 @@ export default function CourseDetails() {
         </div>
 
         <aside className="enroll-card">
-          <img
-            src={course.imageUrl || fallbackImage(course.title)}
-            alt={course.title}
-            onError={onImgError(course.title)}
-          />
+          <img src={course.imageUrl || FALLBACK_IMAGE} alt={course.title} onError={onImgError} />
           <div className="enroll-card-body">
             {error && <div className="alert alert-error">{error}</div>}
             {status.enrolled ? (

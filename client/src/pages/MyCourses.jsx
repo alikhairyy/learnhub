@@ -4,7 +4,7 @@ import api, { errorMessage } from '../api';
 import { useAuth } from '../context/AuthContext.jsx';
 import Spinner from '../components/Spinner.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
-import { fallbackImage, onImgError } from '../utils';
+import { FALLBACK_IMAGE, onImgError } from '../utils';
 
 export default function MyCourses() {
   const { user } = useAuth();
@@ -67,18 +67,14 @@ export default function MyCourses() {
         <div className="my-list">
           {items.map(({ enrollmentId, course, progress, completedCount }) => (
             <div className="my-item" key={enrollmentId}>
-              <img
-                src={course.imageUrl || fallbackImage(course.title)}
-                alt={course.title}
-                onError={onImgError(course.title)}
-              />
+              <img src={course.imageUrl || FALLBACK_IMAGE} alt={course.title} onError={onImgError} />
               <div className="my-item-body">
                 <span className="course-category">{course.category}</span>
                 <h3>
                   <Link to={`/courses/${course._id}`}>{course.title}</Link>
                 </h3>
                 <p className="muted">
-                  {Math.min(completedCount, course.lessonCount)} of {course.lessonCount} lessons · {progress}%
+                  {completedCount} of {course.lessonCount} lessons · {progress}%
                 </p>
                 <ProgressBar value={progress} />
               </div>

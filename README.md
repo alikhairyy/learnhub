@@ -40,6 +40,7 @@ learnhub/
 │   ├── server.js              # Entry point: connects to MongoDB, starts the server
 │   ├── app.js                 # Express app: middleware, routes, error handler
 │   ├── seed.js                # Fills the DB with demo users and courses
+│   ├── demo.js                # `npm run demo`: in-memory MongoDB + seed + build + serve
 │   ├── config/db.js           # Mongoose connection
 │   ├── middleware/auth.js     # JWT protect + adminOnly middleware
 │   ├── models/                # Mongoose schemas
@@ -50,11 +51,12 @@ learnhub/
 │   │   ├── auth.js
 │   │   ├── courses.js
 │   │   └── enrollments.js
-│   └── utils/asyncHandler.js
+│   └── utils/                 # asyncHandler.js, isValidId.js
 │
 └── client/                    # React front end (Vite)
     ├── index.html
     ├── vite.config.js         # Proxies /api to the server in development
+    ├── public/                # logo.svg + images/ (course covers and page illustrations)
     └── src/
         ├── main.jsx           # App bootstrap (Router + AuthProvider)
         ├── App.jsx            # Route definitions
@@ -82,7 +84,7 @@ This starts a temporary in-memory MongoDB, seeds the demo data, builds the React
 For a normal setup with a persistent database, follow the steps below.
 
 ### Requirements
-- **Node.js 18+**
+- **Node.js 18+** (the quick demo above needs **Node.js 20.19+**, required by `mongodb-memory-server`)
 - **MongoDB**: either installed locally ([MongoDB Community](https://www.mongodb.com/try/download/community)) or a free **MongoDB Atlas** cluster
 
 ### Step 1: Server
@@ -165,6 +167,8 @@ Base URL: `/api`. 🔒 = needs `Authorization: Bearer <token>`. 👑 = admin onl
 | GET | `/my-courses` 🔒 | Dashboard: enrolled courses with progress |
 | PUT | `/progress/:courseId` 🔒 | Body `{ lessonId, completed }`, marks a lesson done/undone |
 
+There is also `GET /api/health` → `{ status: "ok", time }`, a simple check that the server is up (useful for Render health checks).
+
 Errors are returned as `{ "message": "..." }` with a suitable status code (400, 401, 403, 404, 409).
 
 ---
@@ -179,21 +183,7 @@ Errors are returned as `{ "message": "..." }` with a suitable status code (400, 
 
 ---
 
-## 7. Team contribution
-
-Built by a team of four students.
-
-| Member | Responsibility |
-|---|---|
-| Member 1 | Authentication: User model, register/login API, JWT middleware, Login/Register pages, AuthContext |
-| Member 2 | Courses: Course model, course API (list/search/filter/details), Home, Courses and CourseDetails pages |
-| Member 3 | Learning: Enrollment model, enrollment & progress API, LessonPlayer and MyCourses dashboard |
-| Member 4 | Admin & UI: admin CRUD routes, Admin panel, theme/styling, deployment, documentation |
-
-
----
-
-## 8. Extra content
+## 7. Extra content
 
 - Password hashing (bcrypt) and JWT authentication
 - Role-based access control (student / admin) on both server and client
@@ -203,7 +193,7 @@ Built by a team of four students.
 - Responsive mobile layout
 - Production mode where Express serves the React build
 
-## 9. Testing
+## 8. Testing
 
 A full browser smoke test (49 checks across every feature) was run against the app. See [`TEST_REPORT.md`](TEST_REPORT.md).
 

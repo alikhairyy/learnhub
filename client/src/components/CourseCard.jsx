@@ -1,16 +1,11 @@
 import { Link } from 'react-router-dom';
-import { fallbackImage, plural, onImgError } from '../utils';
+import { FALLBACK_IMAGE, plural, onImgError } from '../utils';
 
 export default function CourseCard({ course }) {
   return (
     <Link to={`/courses/${course._id}`} className="course-card">
       <div className="course-card-img">
-        <img
-          src={course.imageUrl || fallbackImage(course.title)}
-          alt={course.title}
-          loading="lazy"
-          onError={onImgError(course.title)}
-        />
+        <img src={course.imageUrl || FALLBACK_IMAGE} alt={course.title} loading="lazy" onError={onImgError} />
         <span className="badge badge-level">{course.level}</span>
       </div>
       <div className="course-card-body">
