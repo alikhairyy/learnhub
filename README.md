@@ -183,21 +183,7 @@ Errors are returned as `{ "message": "..." }` with a suitable status code (400, 
 
 ---
 
-## 7. Team contribution
-
-Built by a team of four students.
-
-| Member | Responsibility |
-|---|---|
-| Member 1 | Authentication: User model, register/login API, JWT middleware, Login/Register pages, AuthContext |
-| Member 2 | Courses: Course model, course API (list/search/filter/details), Home, Courses and CourseDetails pages |
-| Member 3 | Learning: Enrollment model, enrollment & progress API, LessonPlayer and MyCourses dashboard |
-| Member 4 | Admin & UI: admin CRUD routes, Admin panel, theme/styling, deployment, documentation |
-
-
----
-
-## 8. Extra content
+## 7. Extra content
 
 - Password hashing (bcrypt) and JWT authentication
 - Role-based access control (student / admin) on both server and client
@@ -207,7 +193,7 @@ Built by a team of four students.
 - Responsive mobile layout
 - Production mode where Express serves the React build
 
-## 9. Testing
+## 8. Testing
 
 A full browser smoke test (49 checks across every feature) was run against the app. See [`TEST_REPORT.md`](TEST_REPORT.md).
 
